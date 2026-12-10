@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #FAFBFC;
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: #0F172A;
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-color: #FAFBFC;
+    color: #0F172A;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0B2A3C;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Fluid Oil Spillage Animation Effect inside text (Crisp, No Glow) */
+@keyframes oil-slick-glide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Viscous Oil Spillage Overlay Layer in authentic dense oil colors (Confined 100% inside font, Zero Glow) */
+.oil-spill-layer {
+  display: block;
+  background: linear-gradient(
+    120deg,
+    #0B2A3C 0%,
+    #111111 20%,
+    #8c6227 38%,
+    #076E73 55%,
+    #111111 75%,
+    #0B2A3C 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: oil-slick-glide 6s ease-in-out infinite;
+  will-change: background-position, opacity;
+}
+
+/* Direct CSS hover variant for standalone text/headings (Crisp, No Glow) */
+.oil-spill-hover {
+  cursor: default;
+  transition: background 0.5s ease;
+}
+
+.oil-spill-hover:hover {
+  background: linear-gradient(
+    120deg,
+    #0B2A3C 0%,
+    #111111 20%,
+    #8c6227 38%,
+    #076E73 55%,
+    #111111 75%,
+    #0B2A3C 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: oil-slick-glide 6s ease-in-out infinite;
+}
+
+.oil-spill-hover:hover * {
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+.oil-spill-text {
+  cursor: default;
+}
+
+.oil-spill-text:hover {
+  background: linear-gradient(
+    120deg,
+    #0B2A3C 0%,
+    #111111 20%,
+    #8c6227 38%,
+    #076E73 55%,
+    #111111 75%,
+    #0B2A3C 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: oil-slick-glide 6s ease-in-out infinite;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
